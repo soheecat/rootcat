@@ -7289,6 +7289,8 @@ const CAT_KEY = "cc_theme_cat";
 const APPEARANCE_KEY = "cc_appearance";
 const CRISP_KEY = "cc_crisp";
 const SFX_MUTE_KEY = "cc_sfx_mute";
+const APP_TITLE_KEY = "cc_app_title";
+const DEFAULT_APP_TITLE = "어원냥 보카";
 let currentTheme = "cream";
 let currentCat = "cheese";
 let currentAppearance = "cream";
@@ -8538,6 +8540,7 @@ function loadThemePrefs() {
   currentAppearance = normalizeAppearance(Store.getItem(APPEARANCE_KEY));
   currentCrisp = normalizeCrisp(Store.getItem(CRISP_KEY));
   currentSfxMute = normalizeSfxMute(Store.getItem(SFX_MUTE_KEY));
+  try { document.title = getAppTitle(); } catch (e) {}
   applyTheme();
 }
 function watchColorScheme() {
@@ -8548,6 +8551,20 @@ function watchColorScheme() {
       mq.addEventListener("change", function () { if (currentAppearance === "auto") applyTheme(); });
     }
   } catch (e) {}
+}
+function getAppTitle() {
+  const v = (Store.getItem(APP_TITLE_KEY) || "").trim();
+  return v || DEFAULT_APP_TITLE;
+}
+function saveAppTitle() {
+  const inp = document.getElementById("appTitleInput");
+  const v = inp ? inp.value.trim().slice(0, 24) : "";
+  if (v) Store.setItem(APP_TITLE_KEY, v);
+  else Store.removeItem(APP_TITLE_KEY);
+  try { document.title = getAppTitle(); } catch (e) {}
+  render();
+  if (state.sheet === "theme") openThemeSheet();
+  if (typeof showToast === "function") showToast(v ? "앱 제목을 바꿨어요!" : "기본 제목으로 되돌렸어요!");
 }
 function isSheetOpen() { return Boolean(document.getElementById("modal-root").innerHTML); }
 function setThemeColor(key) {
@@ -11171,7 +11188,7 @@ function renderHome() {
     <div class="topbar">
       <div class="topbar-left">
         ${catSvg("face", "brand-cat")}
-        <h1 class="page-title display">어원냥 보카</h1>
+        <h1 class="page-title display">${esc(getAppTitle())}</h1>
       </div>
       <div class="topbar-actions">
         ${sfxMuteBtnHtml()}
@@ -13369,6 +13386,11 @@ function openThemeSheet() {
       '<div class="tp-cat">' + catSvg("body") + '</div>' +
     '</div>' +
     '<p class="tp-note quiet small">' + esc(cat.name) + ' · ' + esc(theme.name) + ' · ' + esc(appearanceName(currentAppearance)) + ' · ' + esc(crispName(currentCrisp)) + ' — 고르면 바로 바뀌어요. 냥!</p>' +
+    '<div class="sheet-sub">앱 제목</div>' +
+    '<div style="display:flex;gap:8px;align-items:center;margin-bottom:4px">' +
+      '<input id="appTitleInput" type="text" maxlength="24" value="' + esc(getAppTitle()) + '" placeholder="어원냥 보카" style="flex:1;min-width:0;height:40px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--text);font-size:15px;font-weight:700" onkeydown="if(event.key===\x27Enter\x27)saveAppTitle()">' +
+      '<button type="button" class="btn btn-key" style="height:40px;padding:0 14px;flex-shrink:0" onclick="saveAppTitle()">저장</button>' +
+    '</div>' +
     '<div class="sheet-sub">색깔 테마</div>' +
     '<div class="theme-grid">' +
       THEMES.map(function (t) {
