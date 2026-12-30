@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-wide data-theme="cream" data-cat="cheese" data-appearance="auto" data-crisp="0">
+<html lang="ko" data-wide data-theme="cream" data-cat="cheese" data-appearance="cream" data-crisp="0">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -7291,12 +7291,12 @@ const CRISP_KEY = "cc_crisp";
 const SFX_MUTE_KEY = "cc_sfx_mute";
 let currentTheme = "cream";
 let currentCat = "cheese";
-let currentAppearance = "auto";
+let currentAppearance = "cream";
 let currentCrisp = "0";
 let currentSfxMute = "0";
 function normalizeTheme(k) { return THEMES.some(function (t) { return t.key === k; }) ? k : "cream"; }
 function normalizeCat(k) { return CATS.some(function (c) { return c.key === k; }) ? k : "cheese"; }
-function normalizeAppearance(k) { return APPEARANCES.some(function (a) { return a.key === k; }) ? k : "auto"; }
+function normalizeAppearance(k) { return APPEARANCES.some(function (a) { return a.key === k; }) ? k : "cream"; }
 function normalizeCrisp(k) { return (k === "1" || k === 1 || k === true) ? "1" : "0"; }
 /* 효과음 음소거: 0 = 켜짐(기본), 1 = 음소거. 켜짐/음소거 모두 기본은 소리 켜짐이다. */
 function normalizeSfxMute(k) { return (k === "1" || k === 1 || k === true) ? "1" : "0"; }
