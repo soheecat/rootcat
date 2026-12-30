@@ -7173,7 +7173,7 @@ const Store = (function () {
     },
     removeItem: function (k) {
       const pk = PFX + k;
-      try { if (usable) { localStorage.removeItem(pk); } catch (e) {}
+      try { if (usable) { localStorage.removeItem(pk); } } catch (e) {}
       delete mem[pk];
     },
     keys: function () {
